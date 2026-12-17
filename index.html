@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USDT TRON | Quantum-Secured TRON Swap Protocol</title>
+  <meta name="description" content="USDT TRON - Instant decentralized swap platform for TRON (TRC-20) tokens with a future vision of unhackable quantum encryption." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="orb orb-teal"></div>
+    <div class="orb orb-red"></div>
+    <div class="quantum-grid"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#swap" class="brand" data-nav="swap">
+        <img src="assets/logo.png" alt="USDT TRON Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">USDT <span class="brand-accent">TRON</span></span>
+          <span class="brand-tag" data-i18n="brandTag">بروتوكول التبادل الآمن كمياً</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-link active" data-tab="swap" data-i18n="navSwap">السواب</button>
+        <button class="nav-link" data-tab="whitepaper" data-i18n="navWhitepaper">الورقة البيضاء</button>
+        <button class="nav-link" data-tab="quantum" data-i18n="navQuantum">الرؤية الكمية</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="network-pill" title="TRON Mainnet (TRC-20)">
+          <span class="pulse-dot"></span>
+          <span>TRON TRC-20</span>
+        </div>
+        <a
+          href="https://x.com/eissaaaaa77"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-icon-btn"
+          title="X (Twitter)"
+          aria-label="X (Twitter)"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a
+          href="https://t.me/USDTttron"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-icon-btn"
+          title="Telegram (@USDTttron)"
+          aria-label="Telegram"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+        </a>
+        <button id="langToggle" class="btn btn-ghost btn-sm" aria-label="Switch Language">عربي</button>
+        <button id="walletBtn" class="btn btn-primary">
+          <span class="wallet-dot"></span>
+          <span id="walletBtnText" data-i18n="connectWallet">Connect Wallet</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== SWAP SECTION ==================== -->
+    <section id="section-swap" class="view-section active">
+      <div class="swap-layout">
+        <!-- Left/Center: Swap Card -->
+        <div class="swap-column">
+          <div class="hero-badge">
+            <span class="shield-icon">⚛</span>
+            <span data-i18n="heroBadge">تبادل فوري لعملات TRC-20 • طبقة تشفير ما بعد الكم</span>
+          </div>
+
+          <div class="swap-card glass-panel">
+            <div class="swap-header">
+              <div>
+                <h1 class="swap-title" data-i18n="swapTitle">تبديل العملات</h1>
+                <p class="swap-subtitle" data-i18n="swapSubtitle">رسوم منخفضة وتنفيذ فوري على شبكة ترون</p>
+              </div>
+              <div class="swap-header-actions">
+                <button id="settingsToggle" class="icon-btn" title="Slippage &amp; Security Settings" aria-label="Settings">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Slippage Settings Popover -->
+            <div id="settingsPanel" class="settings-panel hidden">
+              <div class="settings-row">
+                <span data-i18n="slippageLabel">نسبة الانزلاق المسموحة (Slippage)</span>
+                <div class="slippage-options">
+                  <button class="slip-btn" data-slip="0.1">0.1%</button>
+                  <button class="slip-btn active" data-slip="0.5">0.5%</button>
+                  <button class="slip-btn" data-slip="1.0">1.0%</button>
+                  <div class="slip-custom-wrap">
+                    <input type="number" id="customSlipInput" min="0.05" max="20" step="0.1" placeholder="%" />
+                  </div>
+                </div>
+              </div>
+              <div class="settings-row quantum-toggle-row">
+                <div>
+                  <span data-i18n="quantumRouteLabel">التوقيع الهجين المقاوم للكم (PQC Shield)</span>
+                  <small data-i18n="quantumRouteDesc">تغليف بيانات الطلب بخوارزمية ML-KEM قبل البث</small>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="pqcShieldToggle" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- FROM Box -->
+            <div class="token-box">
+              <div class="token-box-top">
+                <span class="box-label" data-i18n="fromLabel">من (تبيع)</span>
+                <span class="balance-label">
+                  <span data-i18n="balanceLabel">الرصيد:</span>
+                  <strong id="fromBalance">0.00</strong>
+                </span>
+              </div>
+              <div class="token-box-main">
+                <input
+                  type="number"
+                  id="fromAmount"
+                  class="amount-input"
+                  placeholder="0.0"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                />
+                <button id="fromTokenBtn" class="token-selector" data-side="from">
+                  <span class="token-icon" id="fromTokenIcon"></span>
+                  <span class="token-symbol" id="fromTokenSymbol">USDT</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <div class="token-box-bottom">
+                <span class="usd-est" id="fromUsdEst">≈ $0.00</span>
+                <div class="pct-pills">
+                  <button class="pct-btn" data-pct="0.25">25%</button>
+                  <button class="pct-btn" data-pct="0.5">50%</button>
+                  <button class="pct-btn" data-pct="0.75">75%</button>
+                  <button class="pct-btn" data-pct="1" data-i18n="maxBtn">الحد الأقصى</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flip Button -->
+            <div class="flip-wrap">
+              <button id="flipTokensBtn" class="flip-btn" title="Flip tokens" aria-label="Flip tokens">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M7 16V4M7 4L3 8M7 4L11 8"></path>
+                  <path d="M17 8V20M17 20L21 16M17 20L13 16"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- TO Box -->
+            <div class="token-box">
+              <div class="token-box-top">
+                <span class="box-label" data-i18n="toLabel">إلى (تستلم)</span>
+                <span class="balance-label">
+                  <span data-i18n="balanceLabel">الرصيد:</span>
+                  <strong id="toBalance">0.00</strong>
+                </span>
+              </div>
+              <div class="token-box-main">
+                <input
+                  type="number"
+                  id="toAmount"
+                  class="amount-input"
+                  placeholder="0.0"
+                  readonly
+                />
+                <button id="toTokenBtn" class="token-selector" data-side="to">
+                  <span class="token-icon" id="toTokenIcon"></span>
+                  <span class="token-symbol" id="toTokenSymbol">TRX</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <div class="token-box-bottom">
+                <span class="usd-est" id="toUsdEst">≈ $0.00</span>
+                <span class="token-std-badge">TRC-20</span>
+              </div>
+            </div>
+
+            <!-- Quote Details -->
+            <div id="quoteDetails" class="quote-details">
+              <div class="quote-row">
+                <span data-i18n="rateLabel">سعر الصرف</span>
+                <strong id="rateValue">1 USDT = 4.00 TRX</strong>
+              </div>
+              <div class="quote-row">
+                <span data-i18n="minReceivedLabel">الحد الأدنى للاستلام</span>
+                <strong id="minReceivedValue">—</strong>
+              </div>
+              <div class="quote-row">
+                <span data-i18n="feeLabel">رسوم السيولة والطاقة (0.25%)</span>
+                <strong id="feeValue">—</strong>
+              </div>
+              <div class="quote-row">
+                <span data-i18n="securityRouteLabel">حماية المسار</span>
+                <span class="quantum-pill" id="securityRouteBadge">⚛ PQC ML-KEM + TRON TVM</span>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <button id="swapActionBtn" class="btn btn-swap" disabled>
+              <span id="swapActionText" data-i18n="enterAmount">أدخل المبلغ للمتابعة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right/Side Info Column -->
+        <aside class="info-column">
+          <!-- Project Overview Card -->
+          <div class="glass-panel info-card">
+            <div class="info-card-head">
+              <img src="assets/logo.png" alt="USDT TRON" class="mini-logo" />
+              <div>
+                <h2>USDT TRON</h2>
+                <p data-i18n="overviewSubtitle">سيولة فورية اليوم • حصانة كمية للمستقبل</p>
+              </div>
+            </div>
+            <p class="info-desc" data-i18n="overviewDesc">
+              منصة لامركزية مصممة لعملات شبكة ترون (TRC-20) بأقل استهلاك للطاقة، مع خارطة طريق تقنية لتطوير البنية التحتية للشبكة عبر التشفير الكمي بحيث تصبح المعاملات الرقمية عصية على الاختراق حتى في عصر الحواسيب الكمية.
+            </p>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-label" data-i18n="statTvl">إجمالي السيولة</span>
+                <strong class="stat-val">$148.6M</strong>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label" data-i18n="statVol">حجم التداول (24س)</span>
+                <strong class="stat-val">$39.4M</strong>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label" data-i18n="statSpeed">سرعة التأكيد</span>
+                <strong class="stat-val">~3s</strong>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label" data-i18n="statQ">مستوى التشفير</span>
+                <strong class="stat-val text-teal">PQC-256</strong>
+              </div>
+            </div>
+            <div class="info-card-cta">
+              <button class="btn btn-outline full-width" data-tab="whitepaper" data-i18n="readWhitepaperCta">
+                قراءة الورقة البيضاء الكاملة ←
+              </button>
+            </div>
+          </div>
+
+          <!-- Supported Tokens Quick List -->
+          <div class="glass-panel info-card">
+            <h3 class="side-title" data-i18n="marketRatesTitle">أسعار عملات TRON المرجعية</h3>
+            <div id="marketRatesList" class="rates-list"></div>
+          </div>
+
+          <!-- Recent Session Swaps -->
+          <div class="glass-panel info-card">
+            <div class="side-head-row">
+              <h3 class="side-title" data-i18n="recentSwapsTitle">سجل عمليات السواب</h3>
+              <span class="badge-soft" id="swapCountBadge">0</span>
+            </div>
+            <div id="recentSwapsList" class="recent-swaps-empty">
+              <span data-i18n="noSwapsYet">لم يتم تنفيذ أي عملية سواب في هذه الجلسة بعد.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== QUANTUM VISION SECTION ==================== -->
+    <section id="section-quantum" class="view-section">
+      <div class="section-header-center">
+        <span class="hero-badge"><span class="shield-icon">⚛</span> <span data-i18n="qSectionTag">الابتكار المستقبلي</span></span>
+        <h2 class="section-title" data-i18n="qSectionTitle">التشفير الكمي: مستقبل المعاملات غير القابلة للاختراق</h2>
+        <p class="section-lead" data-i18n="qSectionLead">
+          بينما تعتمد شبكات البلوكتشين التقليدية على تشفير المنحنيات الإهليلجية (ECDSA) المهدد مستقبلاً بخوارزمية شور الكمية، يبني مشروع USDT TRON جسر الانتقال الآمن إلى شبكات مقاومة كمياً بالكامل.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="glass-panel pillar-card">
+          <div class="pillar-icon teal">🔐</div>
+          <h3 data-i18n="p1Title">تشفير ما بعد الكم (PQC)</h3>
+          <p data-i18n="p1Desc">
+            اعتماد خوارزميات CRYSTALS-Kyber (ML-KEM) لتبادل المفاتيح وCRYSTALS-Dilithium (ML-DSA) للتوقيعات الرقمية المبنية على المسائل الشبكية المعقدة التي يعجز الحاسوب الكمي عن كسرها.
+          </p>
+        </article>
+
+        <article class="glass-panel pillar-card">
+          <div class="pillar-icon red">⚡</div>
+          <h3 data-i18n="p2Title">التوقيع الهجين المتوافق مع TRON</h3>
+          <p data-i18n="p2Desc">
+            طبقة حماية مزدوجة تجمع بين سرعة شبكة ترون وتوافق عقود TVM مع توقيع كمّي موازٍ، مما يحمي المحافظ والسيولة دون التضحية بسرعة التأكيد (3 ثوانٍ) أو انخفاض الرسوم.
+          </p>
+        </article>
+
+        <article class="glass-panel pillar-card">
+          <div class="pillar-icon cyan">🛰️</div>
+          <h3 data-i18n="p3Title">توزيع المفاتيح الكمي (QKD)</h3>
+          <p data-i18n="p3Desc">
+            ربط العقد المدققة (Validator Nodes) ومجمعات السيولة عبر قنوات توزيع مفاتيح كمية تكشف أي محاولة تنصت فورياً وفق قوانين ميكانيكا الكم قبل اعتماد الكتلة.
+          </p>
+        </article>
+
+        <article class="glass-panel pillar-card">
+          <div class="pillar-icon teal">🛡️</div>
+          <h3 data-i18n="p4Title">حصانة ضد هجمات HNDL</h3>
+          <p data-i18n="p4Desc">
+            الحماية الاستباقية من هجمات "الحصاد الآن وفك التشفير لاحقاً"، لضمان بقاء سجلات المعاملات، المفاتيح الخاصة، وإثباتات الخصوصية (ZK-STARKs) آمنة لعقود قادمة.
+          </p>
+        </article>
+      </div>
+
+      <!-- Architecture Comparison Table -->
+      <div class="glass-panel comparison-card">
+        <h3 class="comp-title" data-i18n="compTitle">مقارنة الأمان: التشفير التقليدي مقابل رؤية USDT TRON الكمية</h3>
+        <div class="table-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th data-i18n="colFeature">المعيار التقني</th>
+                <th data-i18n="colLegacy">الشبكات التقليدية (ECDSA / RSA)</th>
+                <th data-i18n="colQuantum">بروتوكول USDT TRON الكمي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="r1Name">مقاومة الحواسيب الكمية (خوارزمية شور)</td>
+                <td class="text-danger" data-i18n="r1Legacy">معرضة للاختراق مستقبلاً</td>
+                <td class="text-teal" data-i18n="r1Quantum">مقاومة بالكامل (Lattice-Based PQC)</td>
+              </tr>
+              <tr>
+                <td data-i18n="r2Name">آلية التوقيع وتبادل المفاتيح</td>
+                <td data-i18n="r2Legacy">توقيع أحادي تقليدي secp256k1</td>
+                <td data-i18n="r2Quantum">توقيع هجين: ECDSA + ML-DSA &amp; ML-KEM</td>
+              </tr>
+              <tr>
+                <td data-i18n="r3Name">سرعة تنفيذ السواب والرسوم</td>
+                <td data-i18n="r3Legacy">متفاوتة (تتأثر بازدحام الشبكات)</td>
+                <td class="text-teal" data-i18n="r3Quantum">فورية (~3 ثوانٍ) على بنية TRON محسّنة الطاقة</td>
+              </tr>
+              <tr>
+                <td data-i18n="r4Name">إثباتات الخصوصية والتحقق</td>
+                <td data-i18n="r4Legacy">ZK-SNARKs (تعتمد على إعدادات قابلة للكسر كمياً)</td>
+                <td class="text-teal" data-i18n="r4Quantum">ZK-STARKs مقاومة للكم دون طرف موثوق</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHITEPAPER SECTION ==================== -->
+    <section id="section-whitepaper" class="view-section">
+      <div class="wp-layout">
+        <!-- Sidebar TOC -->
+        <aside class="wp-toc glass-panel">
+          <div class="wp-toc-head">
+            <img src="assets/logo.png" alt="USDT TRON" class="mini-logo" />
+            <div>
+              <strong>USDT TRON</strong>
+              <span data-i18n="wpVersion">الورقة البيضاء v1.0</span>
+            </div>
+          </div>
+          <nav class="wp-nav" aria-label="Whitepaper sections">
+            <a href="#wp-exec" class="wp-nav-item active" data-i18n="wpNav1">1. الملخص التنفيذي</a>
+            <a href="#wp-problem" class="wp-nav-item" data-i18n="wpNav2">2. المشكلة والتحدي الكمي</a>
+            <a href="#wp-features" class="wp-nav-item" data-i18n="wpNav3">3. خواص المشروع الأساسية</a>
+            <a href="#wp-quantum" class="wp-nav-item" data-i18n="wpNav4">4. الرؤية المستقبلية: التشفير الكمي</a>
+            <a href="#wp-economics" class="wp-nav-item" data-i18n="wpNav5">5. نموذج السيولة والرسوم</a>
+            <a href="#wp-roadmap" class="wp-nav-item" data-i18n="wpNav6">6. خارطة الطريق (2026–2028)</a>
+          </nav>
+          <button id="printWhitepaperBtn" class="btn btn-outline full-width" data-i18n="printWpBtn">
+            طباعة / حفظ كملف PDF
+          </button>
+        </aside>
+
+        <!-- Whitepaper Document Body -->
+        <article class="wp-document glass-panel" id="whitepaperDocument">
+          <header class="wp-doc-header">
+            <div class="wp-doc-brand">
+              <img src="assets/logo.png" alt="USDT TRON Logo" class="wp-logo" />
+              <div>
+                <span class="wp-badge" data-i18n="wpDocBadge">الورقة البيضاء الرسمية • WHITE PAPER</span>
+                <h1 data-i18n="wpMainTitle">مشروع USDT TRON: منصة السواب اللامركزية وبنية التشفير الكمي غير القابل للاختراق</h1>
+                <p class="wp-meta" data-i18n="wpMeta">الإصدار 1.0 | شبكة TRON (TRC-20) | معمارية PQC المقاومة للحوسبة الكمية</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="wp-body" id="wpBodyContent">
+            <!-- Rendered dynamically in AR/EN by app.js so language switch updates every word cleanly -->
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="USDT TRON" class="footer-logo" />
+        <span><strong>USDT TRON</strong> — <span data-i18n="footerTag">سيولة ترون الفورية وحصانة التشفير الكمي</span></span>
+      </div>
+      <div class="footer-links">
+        <button class="footer-link" data-tab="swap" data-i18n="navSwap">السواب</button>
+        <button class="footer-link" data-tab="whitepaper" data-i18n="navWhitepaper">الورقة البيضاء</button>
+        <button class="footer-link" data-tab="quantum" data-i18n="navQuantum">الرؤية الكمية</button>
+        <a
+          href="https://x.com/eissaaaaa77"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link footer-social"
+          title="X (Twitter)"
+          aria-label="X (Twitter)"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>@eissaaaaa77</span>
+        </a>
+        <a
+          href="https://t.me/USDTttron"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link footer-social"
+          title="Telegram (@USDTttron)"
+          aria-label="Telegram"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>@USDTttron</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Token Selector Modal -->
+  <div id="tokenModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass-panel">
+      <div class="modal-head">
+        <h3 data-i18n="selectTokenTitle">اختر عملة شبكة TRON</h3>
+        <button class="modal-close" data-close="tokenModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-search-wrap">
+        <input type="text" id="tokenSearchInput" class="modal-search" placeholder="Search by name, symbol, or TRC-20 contract..." />
+      </div>
+      <div id="tokenListContainer" class="token-list"></div>
+    </div>
+  </div>
+
+  <!-- Wallet Modal -->
+  <div id="walletModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass-panel">
+      <div class="modal-head">
+        <h3 data-i18n="connectWalletModalTitle">ربط محفظة شبكة ترون</h3>
+        <button class="modal-close" data-close="walletModal" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc" data-i18n="walletModalDesc">
+        اربط محفظة TronLink الحقيقية إن كانت مثبتة في متصفحك، أو استخدم المحفظة التجريبية لاختبار السواب مباشرة.
+      </p>
+      <div class="wallet-options">
+        <button id="connectTronLinkBtn" class="wallet-option">
+          <div class="wallet-option-info">
+            <span class="wallet-opt-icon">🦊</span>
+            <div>
+              <strong>TronLink / Web3 Wallet</strong>
+              <small id="tronLinkStatusText" data-i18n="tronLinkDetecting">فحص إضافة TronLink في المتصفح</small>
+            </div>
+          </div>
+          <span class="arrow">→</span>
+        </button>
+
+        <button id="connectDemoBtn" class="wallet-option highlight-opt">
+          <div class="wallet-option-info">
+            <span class="wallet-opt-icon">⚛</span>
+            <div>
+              <strong data-i18n="demoWalletTitle">Instant Demo Wallet</strong>
+              <small data-i18n="demoWalletDesc">Test balance: 5,000 USDT • 12,000 TRX • 2,500 USDD</small>
+            </div>
+          </div>
+          <span class="arrow">→</span>
+        </button>
+
+        <button id="disconnectWalletBtn" class="btn btn-outline full-width hidden" data-i18n="disconnectBtn">
+          قطع اتصال المحفظة الحالية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Swap Confirmation & Quantum Execution Modal -->
+  <div id="swapModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass-panel">
+      <div class="modal-head">
+        <h3 id="swapModalTitle" data-i18n="confirmSwapTitle">تأكيد عملية السواب</h3>
+        <button class="modal-close" data-close="swapModal" aria-label="Close">✕</button>
+      </div>
+      <div id="swapModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
